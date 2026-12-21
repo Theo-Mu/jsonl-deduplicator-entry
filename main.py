@@ -1,10 +1,9 @@
 from json import*
-from os import environ as e,listdir
-i=e.get('MAKEFUN_INPUT_DIR','/input');o=e.get('MAKEFUN_OUTPUT_DIR','/output');n=listdir(i)[0];d={}
-for s in open(i+'/'+n,'rb'):
+from glob import*
+n,=glob('/input/*');s={}
+for d in open(n,'rb'):
  try:
-  r=loads(s,parse_constant=int);a=r['id'];t=r['ts']
-  if type(a)is str and a and type(t)is int and(a not in d or t>d[a][0]):d[a]=t,a,r
- except:pass
-w=open(o+'/'+n[:-2]+'out','w').write
-for t,a,r in sorted(d.values()):w(dumps(r,separators=(',',':'))+'\n')
+  f=loads(d,parse_constant=int)
+  if(a:=f['id'])>''and type(b:=f['ts'])==int and b>s.get(a,[b-1])[0]:s[a]=b,a,f
+ except:n
+open('/output/'+n[7:-2]+'out','w').writelines(dumps(f,separators=',:')+'\n'for b,a,f in sorted(s.values()))
