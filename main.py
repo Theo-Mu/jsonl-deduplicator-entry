@@ -1,9 +1,11 @@
-from json import*
+
 from glob import*
-n,= glob('/input/*');s= {}
-for d in open(n,'rb'):
+from json import*
+b, = glob('/input/*')
+rows = {}
+for row in open(b,'rb'):
  try:
-  f=loads(d,parse_constant=int)
-  if(a:=f['id'])>''and type(b:=f['ts'])==int and b>s.get(a,[b-1])[0]:s[a]=b,a,f
- except:n
-open('/output/'+n[7:-2]+'out','w').writelines(dumps(f,separators=',:') + '\n'for b,a,f in sorted(s.values()))
+  n=loads(row,parse_constant=1)
+  if (i:=n['id'])>''and type(number:=n['ts'])== int and(i not in rows or number> rows[i][0]): rows[i]=number,i,n
+ except:0
+open('/output'+b[6:-2]+'out','w').write('\n'.join(dumps(n,separators=',:') for number,i,n in sorted(rows.values())))
